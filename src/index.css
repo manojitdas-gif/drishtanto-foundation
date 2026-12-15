@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-navy: #123b56;
+    --brand-navy-deep: #0b3046;
+    --brand-emerald: #28633d;
+    --brand-forest: #1e4d2f;
+    --brand-gold: #c4a049;
+    --brand-gold-cta: #e4c16b;
+    --brand-gold-soft: #efd080;
+    --brand-gold-rule: #d4b45f;
+    --brand-warm-white: #faf7ef;
+    --brand-sage: #ebf3ec;
+    --brand-sage-light: #f4f7f4;
+    --brand-white: #ffffff;
+    --brand-charcoal: #394d55;
+    --brand-muted: #465966;
+    --brand-border: #e7e6de;
+    --brand-divider: #d9d6cb;
+
+    --font-display: "Lora", "Hind Siliguri", Georgia, serif;
+    --font-sans: "DM Sans", "Hind Siliguri", Arial, sans-serif;
+    --font-bengali: "Hind Siliguri", "DM Sans", sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--brand-warm-white);
+    color: var(--brand-charcoal);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-bn {
+    font-family: var(--font-bengali);
+    letter-spacing: normal;
+    line-height: 1.6;
+  }
+}
+
+.hero-kicker-rule::before {
+  content: "";
+  display: inline-block;
+  width: 38px;
+  height: 2px;
+  vertical-align: middle;
+  background: var(--brand-gold-rule);
+  margin-right: 13px;
+}
+
+.section-kicker-rule::before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 2px;
+  vertical-align: middle;
+  background: var(--brand-gold-rule);
+  margin-right: 12px;
+}
+
+.frame-card {
+  border-radius: 18px;
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 6px 25px rgba(24, 60, 82, 0.06);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+.frame-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(18, 59, 86, 0.1);
+  border-color: rgba(196, 160, 73, 0.55);
+}
+
+.frame-photo {
+  border-radius: 22px;
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 12px 32px rgba(18, 59, 86, 0.1);
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 4.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-slide-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

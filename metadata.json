@@ -1,0 +1,6 @@
+{
+  "name": "Drishtanto Foundation",
+  "description": "Drishtanto Foundation (দৃষ্টান্ত ফাউন্ডেশন) — Old Age Home & Rehabilitation Center in Mirzapur, Tarakeswar, Hooghly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
